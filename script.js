@@ -20,7 +20,6 @@ function buy() {
 
     let newEuroReserve = euroReserve + amount;
     let newCryptoReserve = initialK / newEuroReserve;
-
     let boughtTokens = cryptoReserve - newCryptoReserve;
 
     euros -= amount;
@@ -43,8 +42,8 @@ function sell() {
 
     let tokensToSell = Math.min(tokens, amount / getPrice());
 
-    if (tokensToSell <= 0 || tokensToSell > tokens) {
-        message("Tokens insuffisants !");
+    if (tokensToSell <= 0) {
+        message("Tu n'as aucun SG à vendre !");
         return;
     }
 
@@ -61,6 +60,27 @@ function sell() {
 
     update();
     message("Vente réussie : " + receivedEuros.toFixed(2) + " €");
+}
+
+function sellAll() {
+    if (tokens <= 0) {
+        message("Tu n'as aucun SG à vendre !");
+        return;
+    }
+
+    let newCryptoReserve = cryptoReserve + tokens;
+    let newEuroReserve = initialK / newCryptoReserve;
+
+    let receivedEuros = euroReserve - newEuroReserve;
+
+    euros += receivedEuros;
+    cryptoReserve = newCryptoReserve;
+    euroReserve = newEuroReserve;
+    tokens = 0;
+
+    update();
+
+    message("Tout vendu ! Tu as récupéré " + receivedEuros.toFixed(2) + " €");
 }
 
 function update() {
