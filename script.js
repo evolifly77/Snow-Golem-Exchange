@@ -47,19 +47,7 @@ function sell() {
         return;
     }
 
-    let newCryptoReserve = cryptoReserve + tokensToSell;
-    let newEuroReserve = initialK / newCryptoReserve;
-
-    let receivedEuros = euroReserve - newEuroReserve;
-
-    tokens -= tokensToSell;
-    euros += receivedEuros;
-
-    cryptoReserve = newCryptoReserve;
-    euroReserve = newEuroReserve;
-
-    update();
-    message("Vente réussie : " + receivedEuros.toFixed(2) + " €");
+    executeSell(tokensToSell);
 }
 
 function sellAll() {
@@ -68,7 +56,11 @@ function sellAll() {
         return;
     }
 
-    let newCryptoReserve = cryptoReserve + tokens;
+    executeSell(tokens);
+}
+
+function executeSell(tokensToSell) {
+    let newCryptoReserve = cryptoReserve + tokensToSell;
     let newEuroReserve = initialK / newCryptoReserve;
 
     let receivedEuros = euroReserve - newEuroReserve;
@@ -76,11 +68,11 @@ function sellAll() {
     euros += receivedEuros;
     cryptoReserve = newCryptoReserve;
     euroReserve = newEuroReserve;
-    tokens = 0;
+    tokens -= tokensToSell;
 
     update();
 
-    message("Tout vendu ! Tu as récupéré " + receivedEuros.toFixed(2) + " €");
+    message("Vente réussie : " + receivedEuros.toFixed(2) + " €");
 }
 
 function update() {
